@@ -1,0 +1,44 @@
+#envoi des données à travers un POST
+POST http://127.0.0.1:8000/api/transactions/
+# On spécifie le type de contenu 
+Content-type: application/json
+
+{
+    "text": "salaire Decembre",
+    "amount": 2000.00
+
+}
+
+#appel la liste des transactions
+
+###
+GET  http://127.0.0.1:8000/api/transactions/
+
+
+###
+DELETE  http://127.0.0.1:8000/api/transactions/01f17d52-ec93-420f-bba0-6d260a47d435/
+
+###
+#PUT mise à jour complète( il permet pas de suppprimer un champs)
+PUT  http://127.0.0.1:8000/api/transactions/b0c0fbfc-65a9-4c84-878a-5ff576034651/
+Content-type: application/json
+
+{
+    "text": "salaire Février",
+    "amount": 1000.00
+
+}
+
+
+
+###
+#PATCH permet de mettre à jour un ou  plusieurs champs
+PATCH  http://127.0.0.1:8000/api/transactions/b0c0fbfc-65a9-4c84-878a-5ff576034651/
+Content-type: application/json
+
+{
+    "text": "Salaire Mars"
+}
+
+
+
